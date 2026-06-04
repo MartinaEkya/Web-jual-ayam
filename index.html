@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penjualan Ayam</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #F4722B;
+      --orange-light: #FF9551;
+      --orange-dark: #C8521A;
+      --cream: #FFF8F0;
+      --brown: #3D1F00;
+      --brown-mid: #7A4010;
+      --green: #2EAA6E;
+      --red: #E53E3E;
+      --card-bg: #FFFFFF;
+      --shadow: 0 8px 40px rgba(61,31,0,0.13);
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-image:
+        radial-gradient(circle at 80% 10%, rgba(244,114,43,0.13) 0%, transparent 50%),
+        radial-gradient(circle at 10% 90%, rgba(255,149,81,0.10) 0%, transparent 45%);
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      animation: slideDown 0.6s cubic-bezier(.22,.68,0,1.4) both;
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--orange-light), var(--orange-dark));
+      border-radius: 22px;
+      font-size: 36px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 24px rgba(244,114,43,0.35);
+      transform: rotate(-3deg);
+      transition: transform 0.3s ease;
+    }
+    .icon-badge:hover { transform: rotate(3deg) scale(1.08); }
+
+    .header h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--brown);
+      letter-spacing: -0.5px;
+      line-height: 1.1;
+    }
+    .header p {
+      color: var(--brown-mid);
+      font-size: 13.5px;
+      margin-top: 5px;
+      opacity: 0.75;
+    }
+
+    /* Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 32px 28px 28px;
+      animation: fadeUp 0.55s cubic-bezier(.22,.68,0,1.2) 0.1s both;
+      border: 1.5px solid rgba(244,114,43,0.10);
+    }
+
+    /* Field groups */
+    .field {
+      margin-bottom: 18px;
+      animation: fadeUp 0.5s cubic-bezier(.22,.68,0,1.2) both;
+    }
+    .field:nth-child(1) { animation-delay: 0.15s; }
+    .field:nth-child(2) { animation-delay: 0.22s; }
+    .field:nth-child(3) { animation-delay: 0.29s; }
+    .field:nth-child(4) { animation-delay: 0.36s; }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brown-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 7px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+    .input-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 13px 14px 13px 40px;
+      border: 2px solid #EDE0D4;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: var(--brown);
+      background: #FFFAF6;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    input::placeholder { color: #C5AA96; }
+
+    input:focus, select:focus {
+      border-color: var(--orange);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(244,114,43,0.12);
+    }
+
+    /* Jenis dropdown arrow */
+    .select-wrap::after {
+      content: '▾';
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--orange);
+      pointer-events: none;
+      font-size: 15px;
+    }
+    .select-wrap select { padding-right: 36px; }
+
+    /* Row for jumlah & harga */
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* Total preview */
+    .total-box {
+      margin: 8px 0 22px;
+      background: linear-gradient(120deg, #FFF3E8, #FFE9D5);
+      border: 2px dashed rgba(244,114,43,0.35);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.3s;
+      animation: fadeUp 0.5s 0.42s both;
+    }
+    .total-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--brown-mid);
+    }
+    .total-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--orange-dark);
+      letter-spacing: -0.5px;
+      transition: all 0.25s;
+    }
+    .total-value.bump {
+      transform: scale(1.15);
+      color: var(--orange);
+    }
+
+    /* Submit button */
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, var(--orange-light) 0%, var(--orange-dark) 100%);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 4px 18px rgba(244,114,43,0.4);
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      animation: fadeUp 0.5s 0.48s both;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.18), transparent);
+      border-radius: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(244,114,43,0.45); }
+    .btn:active { transform: translateY(0); box-shadow: 0 3px 10px rgba(244,114,43,0.3); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-icon { font-size: 18px; }
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .btn.loading .spinner { display: block; }
+    .btn.loading .btn-text, .btn.loading .btn-icon { display: none; }
+
+    /* Status toast */
+    .toast {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      animation: slideUp 0.35s cubic-bezier(.22,.68,0,1.3) both;
+    }
+    .toast.success {
+      background: #EDFAF4;
+      border: 1.5px solid #8EEFC7;
+      color: #1A7A4A;
+      display: flex;
+    }
+    .toast.error {
+      background: #FFF0F0;
+      border: 1.5px solid #FFBDBD;
+      color: #C53030;
+      display: flex;
+    }
+    .toast-icon { font-size: 20px; }
+
+    /* Jenis chips */
+    .jenis-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chip {
+      padding: 8px 15px;
+      border: 2px solid #EDE0D4;
+      border-radius: 100px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--brown-mid);
+      cursor: pointer;
+      background: #FFFAF6;
+      transition: all 0.18s;
+      user-select: none;
+    }
+    .chip:hover { border-color: var(--orange-light); color: var(--orange); }
+    .chip.active {
+      background: linear-gradient(135deg, var(--orange-light), var(--orange-dark));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 3px 12px rgba(244,114,43,0.3);
+      transform: scale(1.04);
+    }
+
+    /* Animations */
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pop {
+      0%   { transform: scale(1); }
+      50%  { transform: scale(1.18); }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="header">
+    <div class="icon-badge">🐔</div>
+    <h1>Form Penjualan Ayam</h1>
+    <p>Catat transaksi dengan mudah & cepat</p>
+  </div>
+
+  <div class="card">
+    <form id="formAyam" autocomplete="off">
+
+      <!-- Nama Pembeli -->
+      <div class="field">
+        <label>Nama Pembeli</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" id="nama" placeholder="Tulis nama pembeli..." required>
+        </div>
+      </div>
+
+      <!-- Jenis Ayam -->
+      <div class="field">
+        <label>Jenis Ayam</label>
+        <input type="hidden" id="jenis" value="Ayam Broiler">
+        <div class="jenis-chips">
+          <div class="chip active" data-value="Ayam Broiler" data-harga="40000">🐤 Broiler</div>
+          <div class="chip" data-value="Ayam Kampung" data-harga="85000">🐓 Kampung</div>
+          <div class="chip" data-value="Ayam Petelur" data-harga="28000">🥚 Petelur</div>
+        </div>
+      </div>
+
+      <!-- Jumlah & Harga -->
+      <div class="field">
+        <div class="row">
+          <div>
+            <label>Jumlah (kg)</label>
+            <div class="input-wrap">
+              <span class="input-icon">⚖️</span>
+              <input type="number" id="jumlah" placeholder="0" min="0" step="0.5" required>
+            </div>
+          </div>
+          <div>
+            <label>Harga / kg <span id="harga-badge" style="font-size:10px;background:rgba(244,114,43,0.12);color:var(--orange-dark);padding:2px 7px;border-radius:20px;font-weight:700;letter-spacing:0;text-transform:none;vertical-align:middle;">otomatis</span></label>
+            <div class="input-wrap">
+              <span class="input-icon">💰</span>
+              <input type="number" id="harga" value="40000" min="0" required readonly
+                style="background:#FFF3E8;color:var(--orange-dark);font-weight:700;cursor:default;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Preview -->
+      <div class="total-box">
+        <div>
+          <div class="total-label">Total Pembayaran</div>
+          <div style="font-size:11px;color:#B07850;margin-top:2px;" id="calc-desc">— kg × Rp —</div>
+        </div>
+        <div class="total-value" id="totalPreview">Rp 0</div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn" id="submitBtn">
+        <span class="btn-icon">💾</span>
+        <span class="btn-text">Simpan Penjualan</span>
+        <div class="spinner"></div>
+      </button>
+
+    </form>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+      <span class="toast-icon" id="toastIcon"></span>
+      <span id="toastMsg"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --- Chip selection + auto-fill harga ---
+  const chips = document.querySelectorAll('.chip');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      document.getElementById('jenis').value = chip.dataset.value;
+
+      // Set harga otomatis
+      hargaEl.value = chip.dataset.harga;
+      updateTotal();
+    });
+  });
+
+  // --- Live total preview ---
+  const jumlahEl = document.getElementById('jumlah');
+  const hargaEl  = document.getElementById('harga');
+  const totalEl  = document.getElementById('totalPreview');
+  const calcDesc = document.getElementById('calc-desc');
+
+  function formatRp(n) {
+    return 'Rp ' + Number(n).toLocaleString('id-ID');
+  }
+
+  function updateTotal() {
+    const j = parseFloat(jumlahEl.value) || 0;
+    const h = parseFloat(hargaEl.value)  || 0;
+    const t = j * h;
+    totalEl.textContent = formatRp(t);
+    calcDesc.textContent = (j || '—') + ' kg × ' + (h ? formatRp(h) : 'Rp —');
+
+    totalEl.classList.add('bump');
+    setTimeout(() => totalEl.classList.remove('bump'), 220);
+  }
+
+  jumlahEl.addEventListener('input', updateTotal);
+  hargaEl.addEventListener('input',  updateTotal);
+
+  // --- Show toast ---
+  function showToast(msg, type) {
+    const toast = document.getElementById('toast');
+    const icon  = document.getElementById('toastIcon');
+    const msgEl = document.getElementById('toastMsg');
+    toast.className = 'toast ' + type;
+    icon.textContent  = type === 'success' ? '✅' : '❌';
+    msgEl.textContent = msg;
+    setTimeout(() => { toast.style.display = 'none'; }, 4000);
+  }
+
+  // --- Form submit ---
+  document.getElementById('formAyam').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const btn    = document.getElementById('submitBtn');
+    const jumlah = jumlahEl.value;
+    const harga  = hargaEl.value;
+    const total  = jumlah * harga;
+
+    btn.disabled = true;
+    btn.classList.add('loading');
+
+    fetch("https://script.google.com/macros/s/AKfycbzNmepn0Kk8A8GiXFtXWi4Xz5jBga1S5TpkEImRNA-T7X_SobyWVfSSuc8MxN508sZw/exec", {
+      method: "POST",
+      body: JSON.stringify({
+        nama   : document.getElementById('nama').value,
+        jenis  : document.getElementById('jenis').value,
+        jumlah : jumlah,
+        harga  : harga,
+        total  : total
+      })
+    })
+    .then(res => res.json())
+    .then(() => {
+      showToast('Data berhasil disimpan! 🎉', 'success');
+      document.getElementById('formAyam').reset();
+      hargaEl.value = 40000;
+      totalEl.textContent = 'Rp 0';
+      calcDesc.textContent = '— kg × Rp —';
+      chips.forEach(c => c.classList.remove('active'));
+      chips[0].classList.add('active');
+      document.getElementById('jenis').value = 'Ayam Broiler';
+    })
+    .catch(() => {
+      showToast('Gagal menyimpan data. Coba lagi.', 'error');
+    })
+    .finally(() => {
+      btn.disabled = false;
+      btn.classList.remove('loading');
+    });
+  });
+</script>
+</body>
+</html>
